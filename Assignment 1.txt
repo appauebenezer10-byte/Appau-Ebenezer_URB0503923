@@ -1,0 +1,98 @@
+
+# Task 1: Create variables and print their types
+def task1():
+    my_integer = 10          # Integer
+    my_float = 5.75          # Float
+    my_string = "Petroleum"  # String
+    my_boolean = True        # Boolean
+    
+    print(my_integer, type(my_integer))
+    print(my_float, type(my_float))
+    print(my_string, type(my_string))
+    print(my_boolean, type(my_boolean))
+
+
+# Task 2: Conversions
+def task2():
+    try:
+        num_float = 19.99
+        num_int = int(num_float)
+        print(num_int, type(num_int))
+
+        num_int2 = 50
+        num_str = str(num_int2)
+        print(num_str, type(num_str))
+
+        num_str2 = "50"
+        num_float2 = float(num_str2)
+        print(num_float2, type(num_float2))
+    except ValueError:
+        print("Error: Invalid conversion detected!")
+
+
+# Task 3: User name greeting
+def task3():
+    try:
+        first_name = input("Enter your first name: ")
+        last_name = input("Enter your last name: ")
+
+        if not first_name.strip() or not last_name.strip():
+            raise ValueError("Name fields cannot be empty!")
+
+        print("Hello, " + first_name + " " + last_name + "!")
+    except ValueError as e:
+        print("Error:", e)
+
+
+# Task 4: Fix concatenation error
+def task4():
+    age = 20
+    print("You are " + str(age) + " years old.")
+    print("Explanation: Cannot concatenate string and integer directly. Convert integer to string first.")
+
+
+# Task 5: Repeat favourite word
+def task5():
+    try:
+        fav_word = input("Enter your favourite word: ")
+        repeat_times = int(input("How many times to repeat it? "))
+
+        if repeat_times < 0:
+            raise ValueError("Repeat times cannot be negative!")
+
+        print((fav_word + " ") * repeat_times)
+    except ValueError:
+        print("Error: Please enter a valid positive number for repeat times.")
+
+
+# Task 6: Match errors
+def task6():
+    print("Task 6 – Matching Errors:")
+    print("a. print('Hello   → C. SyntaxError")
+    print("b. int('abc')     → A. ValueError")
+    print("c. 'age' + 10     → B. TypeError")
+
+
+# Main program to run all tasks
+def main():
+    print("\n--- Task 1 ---")
+    task1()
+
+    print("\n--- Task 2 ---")
+    task2()
+
+    print("\n--- Task 3 ---")
+    task3()
+
+    print("\n--- Task 4 ---")
+    task4()
+
+    print("\n--- Task 5 ---")
+    task5()
+
+    print("\n--- Task 6 ---")
+    task6()
+
+
+# Run the program
+main()

@@ -1,0 +1,129 @@
+
+
+import string
+import math
+
+# Task 1: Convert all uppercase letters to lowercase
+def task1():
+    try:
+        s = input("Enter a string: ")
+        print(s.lower())
+    except Exception as e:
+        print("Error in Task 1:", e)
+
+
+# Task 2: Swap uppercase to lowercase and vice versa
+def task2():
+    try:
+        s = input("Enter a string: ")
+        print(s.swapcase())
+    except Exception as e:
+        print("Error in Task 2:", e)
+
+
+# Task 3: Remove all uppercase letters
+def task3():
+    try:
+        s = input("Enter a string: ")
+        result = ''.join([ch for ch in s if not ch.isupper()])
+        print(result)
+    except Exception as e:
+        print("Error in Task 3:", e)
+
+
+# Task 4: Count uppercase and lowercase letters
+def task4():
+    try:
+        s = input("Enter a string: ")
+        upper_count = sum(1 for ch in s if ch.isupper())
+        lower_count = sum(1 for ch in s if ch.islower())
+        print(f"Uppercase: {upper_count}, Lowercase: {lower_count}")
+    except Exception as e:
+        print("Error in Task 4:", e)
+
+
+# Task 5: Remove all non-English letters
+def task5():
+    try:
+        s = input("Enter a string: ")
+        result = ''.join([ch for ch in s if ch.isalpha()])
+        print(result)
+    except Exception as e:
+        print("Error in Task 5:", e)
+
+
+# Task 6: Area of triangle using Heron's formula
+def task6():
+    try:
+        a = float(input("Enter side a: "))
+        b = float(input("Enter side b: "))
+        c = float(input("Enter side c: "))
+
+        # Check if valid triangle
+        if a + b <= c or a + c <= b or b + c <= a:
+            raise ValueError("Invalid triangle sides!")
+
+        s = (a + b + c) / 2
+        area = math.sqrt(s * (s - a) * (s - b) * (s - c))
+        print(f"Area of triangle: {area}")
+    except ValueError as ve:
+        print("Value Error in Task 6:", ve)
+    except Exception as e:
+        print("Error in Task 6:", e)
+
+
+# Task 7: Format names in a table
+def task7():
+    try:
+        names = ["John Doe", "Jane Smith", "Samuel Lee", "Amira Khan"]
+        positions = ["Engineer", "Manager", "Technician", "Analyst"]
+
+        print("Name".ljust(20), "Position".ljust(15))
+        print("-" * 35)
+        for name, pos in zip(names, positions):
+            print(name.ljust(20), pos.ljust(15))
+    except Exception as e:
+        print("Error in Task 7:", e)
+
+
+# Task 8: Clean a string
+def task8():
+    try:
+        s = input("Enter a string: ")
+        s = s.strip()
+        s = ''.join([ch for ch in s if ch not in string.punctuation])
+        s = s.replace(" ", "")
+        print(s)
+    except Exception as e:
+        print("Error in Task 8:", e)
+
+
+# Main program to run all tasks
+def main():
+    print("\n--- Task 1 ---")
+    task1()
+
+    print("\n--- Task 2 ---")
+    task2()
+
+    print("\n--- Task 3 ---")
+    task3()
+
+    print("\n--- Task 4 ---")
+    task4()
+
+    print("\n--- Task 5 ---")
+    task5()
+
+    print("\n--- Task 6 ---")
+    task6()
+
+    print("\n--- Task 7 ---")
+    task7()
+
+    print("\n--- Task 8 ---")
+    task8()
+
+
+# Run the program
+main()

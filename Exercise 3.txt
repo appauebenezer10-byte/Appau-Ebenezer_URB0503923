@@ -1,0 +1,29 @@
+
+def check_number():
+    try:
+        # Ask for the person's name
+        name = input("Enter your name: ")
+        if not name.strip():
+            raise ValueError("Name cannot be empty!")
+
+        # Ask for a number
+        try:
+            number = int(input("Enter a number: "))
+        except ValueError:
+            print("Error: Please enter a valid number.")
+            return  # exit the function early
+
+        # Print the name
+        print("Hello,", name)
+
+        # Detect if the number is even or odd
+        if number % 2 == 0:
+            print(f"The number {number} is even.")
+        else:
+            print(f"The number {number} is odd.")
+
+    except ValueError as e:
+        print(f"Error: {e}")
+
+# Call the function
+check_number()

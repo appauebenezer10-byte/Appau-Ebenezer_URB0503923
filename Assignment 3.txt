@@ -1,0 +1,59 @@
+
+
+# 1. Oil Formation Volume Factor (Bo)
+def oil_formation_volume_factor(V_res, V_std):
+    try:
+        return V_res / V_std
+    except ZeroDivisionError:
+        return "Error: Standard volume cannot be zero"
+
+
+# 2. Gas Formation Volume Factor (Bg)
+def gas_formation_volume_factor(z, T, p):
+    try:
+        return (0.02827 * z * T) / p
+    except ZeroDivisionError:
+        return "Error: Pressure cannot be zero"
+
+
+# 3. Density (ρ)
+def density(mass, volume):
+    try:
+        return mass / volume
+    except ZeroDivisionError:
+        return "Error: Volume cannot be zero"
+
+
+# 4. Darcy’s Law (q)
+def darcys_law(k, A, dp, mu, L):
+    try:
+        return (k * A * dp) / (mu * L)
+    except ZeroDivisionError:
+        return "Error: Viscosity and length cannot be zero"
+
+
+# 5. Hydrostatic Pressure (P)
+def hydrostatic_pressure(rho, g, h):
+    return rho * g * h
+
+
+# 6. Reynolds Number (Re)
+def reynolds_number(rho, v, D, mu):
+    try:
+        return (rho * v * D) / mu
+    except ZeroDivisionError:
+        return "Error: Viscosity cannot be zero"
+
+
+# ----------- Function to Demonstrate All Calculations -----------
+def run_formulas():
+    print("Oil Formation Volume Factor:", oil_formation_volume_factor(1.2, 0.9))
+    print("Gas Formation Volume Factor:", gas_formation_volume_factor(0.9, 520, 1500))
+    print("Density:", density(800, 1.2))
+    print("Darcy’s Law:", darcys_law(150, 2, 50, 1.5, 10))
+    print("Hydrostatic Pressure:", hydrostatic_pressure(1000, 9.81, 50))
+    print("Reynolds Number:", reynolds_number(1000, 2, 0.05, 0.001))
+
+
+# Run the function
+run_formulas()
